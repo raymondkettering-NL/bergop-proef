@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf0ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+  <meta name="chrome" content="nointentdetection">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bergop proef">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://intervals.icu https://bergop-poort.raymondkettering.workers.dev; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Bergop proef: gratis trainingsschema voor je fietstocht of hardloopdoel</title>
+  <meta name="description" content="Met je conditie bergop: een tocht zoals de Amstel Gold Race of de Marmotte, of een loop zoals de marathon van Enschede. Je plan beweegt mee met je herstel, je drukte en je blessures. Gratis, en via intervals.icu op je Garmin of Wahoo.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bergop">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://bergop.cc/">
+  <meta property="og:title" content="Met je conditie bergop">
+  <meta property="og:description" content="Een berg op de fiets of je eerste (halve) marathon: jij kiest, wij maken het plan. Gratis, en het past zich aan je herstel en blessures aan.">
+  <meta property="og:image" content="https://bergop.cc/img/og.jpg?v=93">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Met je conditie bergop. Een berg op de fiets of je eerste (halve) marathon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <!-- Alles tegelijk ophalen, in plaats van pas als app.js gelezen is. -->
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/dates.js">
+  <link rel="modulepreload" href="js/engine.js">
+  <link rel="modulepreload" href="js/workouts.js">
+  <link rel="modulepreload" href="js/exercises.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/oauth.js">
+  <link rel="modulepreload" href="js/gate.js">
+  <link rel="modulepreload" href="js/rouvy.js">
+  <link rel="modulepreload" href="js/events.js">
+  <link rel="modulepreload" href="js/feest.js">
+  <link rel="modulepreload" href="js/courses.js">
+  <link rel="modulepreload" href="js/dayplan.js">
+  <link rel="modulepreload" href="js/coach.js">
+  <link rel="modulepreload" href="js/mountain.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/analysis.js">
+  <link rel="modulepreload" href="js/check.js">
+  <link rel="modulepreload" href="js/landing.js">
+  <link rel="modulepreload" href="js/signs.js">
+  <link rel="modulepreload" href="js/brand.js">
+  <link rel="modulepreload" href="js/version.js">
+  <link rel="modulepreload" href="js/install.js">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="boot">
+  <main id="main"><p class="muted center">Laden…</p></main>
+  <nav id="nav" aria-label="Tabbladen">
+    <button data-tab="vandaag" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Vandaag</button>
+    <button data-tab="week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Week</button>
+    <button data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-10 4 6 3-4 7 8z"/></svg>Plan</button>
+    <button data-tab="voortgang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Voortgang</button>
+    <button data-tab="instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Instellen</button>
+  </nav>
+</body>
+</html>

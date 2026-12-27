@@ -1,0 +1,404 @@
+/* Landingspagina en openingsscherm. Zelfde wereld als de app (firn, granite, het geel, de
+   fasekleuren), maar luider: koppen als geschilderde letters op het asfalt, en het schema
+   getekend als klimprofiel uit een koersroadbook. */
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url("../assets/fonts/sofia-sans-extra-condensed-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url("../assets/fonts/sofia-sans-extra-condensed-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+A720-A7FF;
+}
+
+:root { --disp: "Sofia Sans Extra Condensed", var(--num); --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* De landingspagina heeft vaste kleuren: de foto's en de donkere banden zijn erop gemaakt.
+   Zo blijft hij ook in de donkere modus van je telefoon leesbaar. */
+.landing, .splash {
+  --firn: #edf0ee; --paper: #fbfcfb; --granite: #1f2a2c; --slate: #5e6b6e; --rule: #d5dbd8; --larch: #1f2a2c;
+  --ok: #2f8a57; --warn: #c98a00; --bad: #c23b2c; --z1: #9aa5a8;
+  color-scheme: light;
+}
+body.is-landing { padding: 0; color-scheme: light; }
+body.is-landing > main, body.is-landing > #nav { display: none; }
+.landing ::selection { background: var(--signal); color: var(--granite); }
+.landing { color: var(--granite); overflow-x: clip; }
+.landing h1, .landing h2 { font-family: var(--disp); }
+
+/* ------------------------------------------------------------ kop */
+.l-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1160px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 20px 0;
+}
+.l-version { box-sizing: border-box; max-width: 1160px; margin: 12px auto 0; padding: 0 20px; font-size: 14px; line-height: 1.45; color: var(--slate); }
+.l-version[hidden] { display: none; }
+.l-logo { display: inline-flex; align-items: center; gap: 8px; font: 800 25px/1 var(--disp); letter-spacing: .01em; }
+.l-skip { min-height: 44px; border: 0; background: none; font: 600 15px var(--text); color: var(--larch); padding: 10px 0 10px 12px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ------------------------------------------------------------ de bordjes */
+/* Bovenaan hangen alle tochten en lopen als verweerde klimbordjes. De hoogte volgt het scherm, zodat
+   beide rijen boven de balk passen; alle maten op een bord zijn een deel van die hoogte (--h). */
+html:has(> body.is-landing) { scroll-padding-bottom: 130px; } /* wat je met Tab bereikt, blijft boven de balk */
+.landing, .splash { --geel: #f3c31b; --bord: "DIN Alternate", Bahnschrift, Roboto, sans-serif; }
+.landing { --wall: #dcdedb; --signal: var(--geel);
+  --h: clamp(112px, min(calc((100svh - 588px) / 2), 50vw), 236px); }
+/* De kop is donker, met Bergop in het geel van de klimborden. Dat geel komt terug op de knop, in de balk en in het logo. */
+.l-top { background: var(--granite); color: #fff; }
+.l-top .l-version, .l-top .l-skip { color: #e3e9e6; }
+.l-top :is(.l-skip, .l-own):focus-visible { outline-color: var(--geel); }
+.l-wall { background: var(--wall); color: var(--granite); padding: 6px 0 26px; }
+.l-head { max-width: 1160px; margin: 0 auto; padding: 8px 20px 0; }
+.l-h1 { font-weight: 900; font-size: clamp(56px, 17vw, 184px); line-height: .84; letter-spacing: -.012em; margin: 0; }
+.l-head .l-h1 { line-height: 1.02; text-wrap: wrap; } /* lucht tussen de staart van de g en de punt van de i; op de telefoon staat Bergop op zijn eigen regel */
+.l-head .brand { color: var(--geel); }
+/* De weg uit de B loopt onder Bergop door het scherm uit. */
+.l-top { overflow-x: clip; }
+.l-head .l-h1 { margin-bottom: .4em; }
+.l-h1 .brand { position: relative; }
+.brand-b.run { overflow: visible; pointer-events: none; }
+.landing :is(h1, h2) { text-wrap: balance; }
+.l-lead { font-size: 17px; line-height: 1.4; margin: 12px 0 14px; max-width: 80ch; }
+.l-own { padding: 6px 0; margin: -6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--geel); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+.l-own:hover { color: var(--geel); }
+@media (max-width: 500px) and (max-height: 720px) { .l-head { padding-top: 0; } .l-head .l-h1 { font-size: 12.5vw; } .l-lead { margin: 7px 0 2px; font-size: 16px; } .l-row { padding: 8px 20px 11px; } }
+.l-row-t { max-width: 1160px; margin: 12px auto -3px; padding: 0 20px; font: 900 34px/.9 var(--disp); }
+.l-rowbox { position: relative; }
+.l-row { display: flex; gap: 13px; overflow-x: auto; scrollbar-width: none; padding: 9px 20px 13px; overscroll-behavior-x: contain; }
+.l-row::-webkit-scrollbar { display: none; }
+.l-arrow { display: none; }
+.l-routes { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 auto; padding: 2px 20px 6px; }
+.l-routes::-webkit-scrollbar { display: none; }
+.l-route { flex: none; min-height: 46px; padding: 6px 15px; border: 1.5px solid #1f2a2c66; border-radius: 6px; background: transparent; color: var(--granite);
+  font: 600 16px var(--text); cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 500px) { .l-route { padding: 6px 10px; } }
+.l-route.on { background: var(--granite); border-color: var(--granite); color: #fff; }
+.landing :is(.l-own, .l-route, .l-arrow, .l-btn, .l-demo, .l-skip):focus-visible { outline: 3px solid var(--larch); outline-offset: 2px; }
+
+.sg { --a: #fff; --i: #111; --r: #111; position: relative; flex: none; height: var(--h); width: calc(var(--h) * .68); padding: 0; border: 0; border-radius: 9px;
+  background: var(--a); color: var(--i); font: 700 14px/1 var(--bord); text-align: center; cursor: pointer; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 1px #0005, 0 7px 12px -4px #0007; transition: transform .18s var(--ease); }
+.sg.wide { width: calc(var(--h) * 1.27); }
+@media (hover: hover) { .sg:hover { transform: translateY(-3px); } }
+.sg:active { transform: scale(.965); }
+.sg.on { outline: 4px solid var(--granite); outline-offset: 3px; }
+.sg:focus-visible { outline: 4px solid var(--larch); outline-offset: 3px; }
+/* Roest langs de randen, krassen overal: één plaatje voor alle borden, telkens een ander stuk (--at). */
+.sg::before, .sg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-position: var(--at, 0 0); background-size: 420px; }
+.sg::before { background-image: url("../img/land/roest.png"); -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #0000 82%, #000 114%); mask-image: radial-gradient(ellipse 60% 62% at 50% 50%, #0000 82%, #000 114%); }
+/* De krassen, en in elke hoek een schroef. */
+.sg::after { background-image: radial-gradient(circle at 11px 11px, #55524d 3px, #55524d00 4px), radial-gradient(circle at calc(100% - 11px) 11px, #55524d 3px, #55524d00 4px),
+    radial-gradient(circle at 11px calc(100% - 11px), #55524d 3px, #55524d00 4px), radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #55524d 3px, #55524d00 4px), url("../img/land/kras.png");
+  background-position: 0 0, 0 0, 0 0, 0 0, var(--at, 0 0); background-size: auto, auto, auto, auto, 420px; }
+.sg-in { position: absolute; inset: 5px; display: flex; flex-direction: column; border: 3px solid var(--r); border-radius: 5px; overflow: hidden; }
+.sg-top { flex: none; height: 25%; display: flex; align-items: center; justify-content: center; padding: 0 calc(var(--h) * .035); font-size: calc(var(--h) * .076); line-height: 1.02; background: var(--sb, transparent); color: var(--si, inherit); }
+/* Donkere borden: de naam van de tocht op een plaatje van glas, in lichtgeel. Lichte borden: een balk in de kleur van het bord. */
+.sg:is(.sg-nl, .sg-kassei, .sg-es, .sg-pas, .sg-rood, .sg-groen, .sg-bruin, .sg-nacht, .sg-herfst) .sg-top { height: 22%; margin: calc(var(--h) * .03) calc(var(--h) * .03) 0; padding: 0 calc(var(--h) * .02); border-radius: calc(var(--h) * .035);
+  color: #ffe9a3; background: linear-gradient(180deg, #0003, #0000004d); box-shadow: inset 0 0 0 1px #ffffff4d, inset 0 1.5px 0 #ffffff66; }
+.sg-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; }
+.sg-big { font-size: calc(var(--h) * var(--k)); line-height: 1.04; }
+.sg-alt { margin-top: calc(var(--h) * .025); font-size: calc(var(--h) * .07); }
+.sg-ic { height: calc(var(--h) * .2); width: auto; margin-bottom: calc(var(--h) * .02); fill: currentColor; }
+.sg-foot { flex: none; display: flex; justify-content: center; gap: calc(var(--h) * .018); padding: 0 calc(var(--h) * .02) calc(var(--h) * .038); font-size: calc(var(--h) * .07); white-space: nowrap; }
+.sg-top.small { font-size: calc(var(--h) * .062); }
+.wide .sg-top { height: 27%; font-size: calc(var(--h) * .092); }
+.wide .sg-foot { gap: calc(var(--h) * .03); font-size: calc(var(--h) * .085); }
+.sg-nl { --a: #143a78; --i: #fff; --r: #fff; } .sg-be { --a: #f5cf1d; --sb: #141414; --si: #f5cf1d; } .sg-wal { --sb: #c8261d; --si: #fff; }
+.sg-kassei { --a: #5b6062; --i: #fff; --r: #fff; } .sg-kom { --r: #c8261d; --sb: #c8261d; --si: #fff; } .sg-fr { --sb: #e6ad14; } .sg-es { --a: #0e6b78; --i: #fff; --r: #fff; }
+.sg-it { --a: #5f3416; --i: #fff; --sb: #f6f4ee; --si: #111; } .sg-roze { --sb: #a63f77; --si: #fff; --a: linear-gradient(118deg, #df8fbe 49.6%, #f8f6f2 50%); }
+.sg-de { --a: #f3c31b; --sb: #1f2a2c; --si: #fff; } .sg-pas { --a: #1b4d9b; --i: #fff; --r: #fff; } .sg-rood { --a: #b3231c; --i: #fff; --r: #fff; }
+.sg-groen { --a: #1c6b45; --i: #fff; --r: #fff; } .sg-bruin { --a: #6d3c1c; --i: #fff; --r: #fff; } .sg-wit { --i: #17407f; --r: #17407f; --sb: #17407f; --si: #fff; }
+.sg-nacht { --a: #17181b; --i: #f5cf1d; --r: #f5cf1d; } .sg-herfst { --a: #b9560f; --i: #fff; --r: #fff; }
+/* Het lege bord voor een eigen doel: nieuw, dus zonder roest. */
+.sg-col { --sb: #1f2a2c; --si: #fff; } .sg-col .sg-alt { font-size: calc(var(--h) * .1); margin-top: 0; } .sg-col .sg-mid { justify-content: flex-start; }
+.sg-st { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; font: 700 12px var(--bord); text-anchor: middle; pointer-events: none; }
+.sg-leeg { --i: var(--granite); --r: var(--granite); } .sg-leeg .sg-in { border-style: dashed; }
+.sg-leeg::before, .sg-leeg::after { content: none; }
+
+/* De balk onderaan: je keuze en de startknop, altijd bij je duim. */
+.l-go { box-shadow: 0 -1px 0 #ffffff2e; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 8px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--granite); color: #fff; transition: transform .3s var(--ease); }
+.l-go.off { transform: translateY(105%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+.l-go-t { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 46px; padding: 0 0 6px; border: 0; background: none; color: inherit; font: 600 15px/1.25 var(--text); text-align: left; cursor: pointer; }
+.l-go-t b { font: 900 44px/.85 var(--disp); font-variant-numeric: tabular-nums; }
+.l-go-x { flex: 1; min-width: 0; } .l-go-x span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l-go-t svg { flex: none; transition: transform .25s var(--ease); } .l-go.up .l-go-t svg { transform: rotate(180deg); }
+.l-go-b { color: var(--geel); font-weight: 500; }
+.l-go .l-btn { width: 100%; padding: 13px 22px 14px; }
+.l-go :focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ het schema */
+/* Een bladzijde uit een routeboek: hetzelfde profiel als op Vandaag, met jouw doel erop. */
+.l-plan { max-width: 1160px; margin: 0 auto; padding: 38px 20px 56px; scroll-margin-top: 0; }
+html:has(> body.is-landing), body.is-landing { background: #fbfcfb; }
+.l-ride { font-weight: 900; font-size: clamp(44px, 12vw, 84px); line-height: .88; margin: 0; }
+.l-meta { margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: var(--slate); font-variant-numeric: tabular-nums; }
+.l-peak { margin: 12px -20px 0; }
+.l-count { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 0; }
+.l-count b { font: 900 64px/.85 var(--disp); color: var(--granite); font-variant-numeric: tabular-nums; }
+.l-count span { font: 600 17px/1.2 var(--text); color: var(--larch); }
+.l-goal { margin-top: 30px; }
+.l-when { margin: 0; font: 800 34px/1.05 var(--disp); }
+/* De hele berg is een schuif: de echte schuifregelaar ligt er onzichtbaar onder, voor het toetsenbord. */
+.l-peak { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.l-peak:active { cursor: grabbing; }
+.l-slide { position: absolute; left: 20px; bottom: 0; width: calc(100% - 40px); height: 24px; margin: 0; opacity: 0; pointer-events: none; }
+.l-peak:has(.l-slide:focus-visible) { outline: 2px solid var(--larch); outline-offset: -2px; border-radius: 6px; }
+.l-now { margin: 12px 0 0; min-height: 4.1em; transition: opacity .15s; }
+.l-now.going { opacity: 0; }
+.l-dw { margin: 0; font-size: 15px; line-height: 1.4; color: var(--slate); font-variant-numeric: tabular-nums; }
+.l-dn { margin: 3px 0 0; font: 800 28px/1.05 var(--disp); color: var(--granite); }
+.l-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--slate); }
+.l-sum { margin: 24px 0 0; font-size: 17px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.l-note { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--slate); }
+.l-demo { min-height: 46px; margin: 14px 0 0; padding: 8px 0; border: 0; background: none; font: 600 16px var(--text); color: var(--larch); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.l-stage { margin: 10px -4px 0; min-height: 236px; touch-action: pan-y; } /* de klim in de wizard */
+
+/* het klimprofiel */
+.climb { display: block; overflow: visible; }
+.climb .cf { stroke: var(--paper); stroke-width: .75; }
+.climb .ct { stroke: var(--paper); stroke-width: .5; }
+.climb .cf.ph-basis { fill: var(--z2); }       .climb .ct.ph-basis { fill: color-mix(in srgb, var(--z2) 45%, #fff); }
+.climb .cf.ph-opbouw { fill: var(--z3); }      .climb .ct.ph-opbouw { fill: color-mix(in srgb, var(--z3) 45%, #fff); }
+.climb .cf.ph-specifiek { fill: var(--z5); }   .climb .ct.ph-specifiek { fill: color-mix(in srgb, var(--z5) 45%, #fff); }
+.climb .cf.ph-taper { fill: var(--z1); }       .climb .ct.ph-taper { fill: color-mix(in srgb, var(--z1) 45%, #fff); }
+.climb .cf.ph-race { fill: var(--granite); }   .climb .ct.ph-race { fill: color-mix(in srgb, var(--granite) 45%, #fff); }
+.climb .cf.rest { fill-opacity: .62; }
+.climb .cs { fill: color-mix(in srgb, var(--granite) 80%, #000); }
+.climb .climb-ground { stroke: var(--granite); stroke-width: 1; }
+.climb .cw { fill: #fff; font: 700 12px var(--text); font-variant-numeric: tabular-nums; }
+.climb .cp { fill: var(--granite); font: 800 15px var(--disp); letter-spacing: .01em; }
+.climb .cpn { fill: var(--slate); font: 500 12px var(--text); }
+.climb .pole { stroke: var(--granite); stroke-width: 1.5; }
+.climb .pen { fill: var(--signal); }
+.climb .fl { fill: var(--granite); font: 800 21px var(--disp); }
+.climb .fd { fill: var(--slate); font: 600 12px var(--text); }
+@media (min-width: 640px) {
+  .climb .cp { font-size: 18px; }
+  .climb .fl { font-size: 26px; }
+  .l-stage { min-height: 360px; }
+}
+.l-stage.go .climb-draw { animation: l-reveal 1.25s var(--ease) both; }
+.l-stage.go .climb-flag { animation: l-flag .55s .9s var(--ease) both; }
+@keyframes l-reveal { from { clip-path: inset(-20px 100% -40px 0); } to { clip-path: inset(-20px -20px -40px 0); } }
+@keyframes l-flag { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* knoppen */
+/* Twee knoppen, altijd even breed: onder elkaar op de telefoon, naast elkaar als er ruimte is. */
+.l-cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 18px 0 0; }
+.l-btn {
+  border-radius: 12px; padding: 15px 22px 16px; cursor: pointer; text-align: center;
+  font: 800 24px/1 var(--disp); letter-spacing: .01em; transition: transform .2s var(--ease), background-color .2s, box-shadow .2s;
+}
+.l-btn.primary { border: 0; background: var(--geel); color: var(--granite); }
+.l-btn.primary:hover { background: #ffd23f; }
+.l-btn:active { transform: scale(.98); }
+.l-btn.big { font-size: 28px; padding: 19px 26px 20px; }
+
+/* ------------------------------------------------------------ foto's */
+.l-photo { position: relative; height: clamp(440px, 82svh, 860px); background: var(--granite); overflow: hidden; }
+.l-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.l-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1f2a2c00 40%, #1f2a2ccc 88%, #1f2a2c); }
+/* Iets hoger dan het vak, zodat ogen en mond boven de kop blijven, ook op een kleine telefoon. */
+.l-afloop img { top: -18%; height: 118%; object-position: 50% 100%; }
+.l-photo-t { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 20px 26px; }
+.l-h2 { font-weight: 900; font-size: clamp(54px, 14vw, 136px); line-height: .86; color: #fff; margin: 0; letter-spacing: -.008em; }
+
+.l-band { background: var(--granite); color: #e3e9e6; margin-top: -1px; } /* geen lichte naad tussen de donkere vlakken */
+.l-band > * { width: 100%; max-width: 1160px; margin-left: auto; margin-right: auto; }
+.l-band { padding: 8px 20px 56px; display: grid; gap: 28px; }
+.l-copy p { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
+.l-copy p:last-child { margin-bottom: 0; }
+
+/* voorbeeldtraining */
+.l-today { margin: 0; background: var(--paper); color: var(--granite); border-radius: 6px; padding: 14px 16px 16px; width: 100%;
+  box-shadow: 0 20px 44px -24px #000c; }
+.l-today figcaption { display: flex; justify-content: space-between; align-items: center; }
+.l-today-d { font: 600 14px var(--text); color: var(--slate); }
+.l-tag { font: 600 12px var(--text); color: var(--slate); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 9px; }
+.l-today-n { font: 800 34px/1 var(--disp); margin: 8px 0 0; }
+.l-today-m { margin: 4px 0 6px; font-size: 14px; color: var(--slate); }
+.l-today .profile { height: auto; aspect-ratio: 340 / 120; } /* in verhouding, anders rekt de tekst mee */
+
+/* aanpassing */
+.l-try { display: grid; gap: 14px; width: 100%; }
+.l-try-bs { display: flex; flex-wrap: wrap; gap: 8px; }
+.l-try-b { flex: 1 1 auto; min-height: 48px; padding: 10px 16px; border: 1px solid #ffffff59; border-radius: 12px; background: transparent; color: #fff;
+  font: 800 22px/1 var(--disp); cursor: pointer; transition: background-color .2s, color .2s, transform .2s var(--ease); }
+.l-try-b:hover { border-color: #fff; }
+.l-try-b:active { transform: scale(.98); }
+.l-try-b[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--granite); }
+.l-try-old { margin: 8px 0 -4px; font: 700 22px/1.1 var(--disp); color: var(--slate); }
+.l-try-old s { text-decoration-thickness: 2px; text-decoration-color: var(--bad); }
+.l-try-prof { min-height: 120px; }
+.l-try-prof.go { animation: l-reveal .6s var(--ease) both; }
+.l-try-why { margin: 10px 0 0; font-size: 15px; line-height: 1.45; min-height: 2.9em; }
+
+/* stappen: kilometerpalen langs een Franse klim, wit met een gele kop */
+.l-steps { list-style: none; counter-reset: st; padding: 0; margin: 0; display: grid; gap: 22px; }
+.l-steps li { counter-increment: st; display: grid; grid-template-columns: 54px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; }
+.l-steps li::before { content: counter(st); grid-row: span 2; display: grid; place-items: end center; width: 46px; height: 62px; padding-bottom: 5px; border-radius: 23px 23px 2px 2px;
+  background: linear-gradient(var(--geel) 21px, #f4f5f2 21px); color: var(--granite); font: 900 34px/1 var(--disp); }
+.l-steps b { font: 800 30px/1 var(--disp); color: #fff; letter-spacing: .005em; }
+.l-steps span { font-size: 16px; line-height: 1.5; color: #c9d2cf; margin-top: 4px; }
+.l-free { font-size: 15px; color: #aab6b2; margin: 0; }
+.l-free strong { display: block; font: 900 56px/.9 var(--disp); color: var(--signal); letter-spacing: .005em; margin-bottom: 10px; }
+
+/* slot */
+.l-close { background: var(--wall); padding: 48px 20px 56px; }
+.l-close-in { max-width: 1160px; margin: 0 auto; display: grid; gap: 30px; }
+.l-close-s { --h: min(250px, 58vw); order: -1; }
+.l-close-s .sg { cursor: default; }
+.l-foot { background: var(--granite); color: #aab6b2; padding: 22px 20px calc(26px + env(safe-area-inset-bottom)); font-size: 13px; }
+.l-foot p { max-width: 1160px; margin: 4px auto; }
+.l-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #e3e9e6; text-underline-offset: 3px; }
+
+/* tablet: naast elkaar wat op een telefoon onder elkaar staat */
+@media (min-width: 640px) {
+  .l-head .l-h1 { font-size: min(12.4vw, 112px); }
+  .l-copy { order: -1; } /* naast elkaar: tekst links, voorbeeld rechts */
+  .l-go { display: flex; align-items: center; gap: 24px; padding-top: 10px; }
+  .l-go-t { flex: 1; min-width: 0; padding: 0; }
+  .l-go .l-btn { flex: none; width: 280px; }
+  .l-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 32px; }
+  .l-steps-b { grid-template-columns: 1fr; padding-top: 24px; }
+  .l-close-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 36px; }
+  .l-close-s { --h: 220px; order: 0; }
+  .l-close .l-h1 { font-size: clamp(72px, 12vw, 112px); }
+}
+
+@media (min-width: 900px), (hover: hover) and (pointer: fine) {
+  /* Met een muis kun je niet vegen: pijlen aan de randen, ook in een smal venster. */
+  .l-arrow { position: absolute; z-index: 2; top: 50%; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -28px; padding: 0; border: 0; border-radius: 50%; background: var(--granite); color: #fff; cursor: pointer; box-shadow: 0 4px 14px -4px #0009; }
+  .l-arrow.prev { left: 14px; } .l-arrow.next { right: 14px; }
+  .l-arrow:hover { background: #000; } .l-arrow:disabled { display: none; }
+  /* Onder de pijlen vervagen de bordjes, zodat er geen tekst achter een knop staat. */
+  .l-row { --f: 78px; --l: var(--f); --r: var(--f); -webkit-mask-image: linear-gradient(90deg, #0000 calc(var(--l) * .14), #000 var(--l) calc(100% - var(--r)), #0000 calc(100% - var(--r) * .14)); mask-image: linear-gradient(90deg, #0000 calc(var(--l) * .14), #000 var(--l) calc(100% - var(--r)), #0000 calc(100% - var(--r) * .14)); }
+  .l-rowbox:has(.prev:disabled) .l-row { --l: 0px; } .l-rowbox:has(.next:disabled) .l-row { --r: 0px; }
+}
+
+@media (min-width: 900px) {
+  .landing { --h: clamp(150px, calc((100svh - 506px) / 2), 250px); }
+  .l-row { --f: 100px; }
+  .l-bar, .l-version, .l-head, .l-plan, .l-photo-t { padding-left: 48px; padding-right: 48px; }
+  /* De eerste bordjes staan gelijk met de kop, ook op een breed scherm. */
+  .l-row, .l-routes { padding-left: max(48px, calc((100% - 1160px) / 2 + 48px)); padding-right: 48px; gap: 18px; }
+  .l-routes { gap: 8px; }
+  .l-row-t { padding-left: 48px; margin-top: 14px; font-size: 40px; }
+  .l-h1, .l-head .l-h1 { font-size: clamp(72px, 8vw, 112px); }
+  .l-lead { font-size: 19px; margin-bottom: 18px; }
+  .l-go { display: flex; align-items: center; gap: 32px; padding: 10px max(48px, calc((100% - 1160px) / 2 + 48px)) calc(10px + env(safe-area-inset-bottom)); }
+  .l-go-t { width: auto; flex: 0 1 auto; padding: 0; font-size: 17px; }
+  .l-go .l-btn { width: 340px; margin-left: auto; }
+  .l-plan { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 56px; padding-top: 64px; padding-bottom: 80px; }
+  .l-plan-h, .l-plan-t { grid-column: 1 / -1; }
+  .l-peak { margin: 20px 0 0; }
+  .l-day-t { align-self: end; }
+  .l-plan-t { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; margin-top: 34px; }
+  .l-goal, .l-sum { margin-top: 0; }
+  .l-when { font-size: 44px; }
+  .l-band { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: start; column-gap: 64px;
+    padding: 12px max(48px, calc((100% - 1160px) / 2 + 48px)) 80px; }
+  .l-band > * { margin: 0; }
+  .l-steps-b { grid-template-columns: 1fr; padding-top: 32px; row-gap: 44px; }
+  .l-steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .l-close { padding: 72px 48px 80px; }
+  .l-close-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 56px; padding: 0 48px; }
+  .l-close-s { --h: 300px; order: 0; }
+  .l-close .l-btn { max-width: 420px; }
+  .l-close .l-cta { margin-top: 34px; }
+  .l-foot p { padding-inline: 48px; }
+}
+
+/* ------------------------------------------------------------ openingsscherm */
+.splash {
+  position: fixed; inset: 0; z-index: 1000; background: var(--granite); overflow: hidden; cursor: pointer;
+  transition: clip-path .65s cubic-bezier(.7, 0, .2, 1);
+  clip-path: inset(0 0 0 0);
+}
+.splash { --h: clamp(140px, 22svh, 250px); }
+.sp-wall { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+.sp-row { will-change: transform; display: flex; gap: 14px; width: max-content; margin-left: calc(var(--h) * -.4); animation: sp-drift 7s linear both; }
+.sp-row:nth-child(even) { animation-direction: reverse; }
+.splash::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1f2a2c00 42%, #1f2a2ce6 72%, #1f2a2c 88%); }
+.sp-t { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 18px calc(30px + env(safe-area-inset-bottom)); max-width: 1240px; margin: 0 auto; }
+.sp-word { margin: 0; font: 900 clamp(112px, 32vw, 320px)/1 var(--disp); color: #fff; letter-spacing: -.012em; display: flex; overflow: hidden; }
+.sp-word .c0 { color: var(--geel); }
+.sp-c { display: inline-block; animation: sp-up .9s var(--ease) both; }
+.sp-c.c1 { animation-delay: .05s; } .sp-c.c2 { animation-delay: .1s; } .sp-c.c3 { animation-delay: .15s; }
+.sp-c.c4 { animation-delay: .2s; } .sp-c.c5 { animation-delay: .25s; }
+.sp-sub { margin: 12px 0 0; font: 600 17px var(--text); color: #e3e9e6; animation: sp-fade .6s .55s both; }
+.splash:focus { outline: none; }
+.splash:not(.first):focus-visible .sp-sub { outline: 2px solid #fff; outline-offset: 6px; width: fit-content; }
+.splash.out { clip-path: inset(0 0 100% 0); }
+@keyframes sp-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes sp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-drift { from { transform: none; } to { transform: translateX(calc(var(--h) * -1.6)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash, .sp-row, .sp-c, .sp-sub, .l-stage.go .climb-draw, .l-stage.go .climb-flag, .l-try-prof.go { animation: none; transition: none; }
+  .sg, .l-go, .l-btn, .l-try-b { transition: none; }
+}
+.l-stage.wait .climb-draw, .l-stage.wait .climb-flag { visibility: hidden; }
+.l-foot .l-by { display: flex; align-items: center; gap: 8px; }
+.l-by svg { flex: none; }
+.l-copy .l-fine { font-size: 14px; line-height: 1.45; color: #b9c4c0; }
+
+.l-kform { margin: 26px 0 0; }
+.l-kform-t { margin: 0 0 12px; font: 800 26px/1 var(--disp); color: var(--granite); }
+.l-kfields { display: grid; gap: 12px; }
+.l-kfield { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--granite); }
+.l-kfield input { font: 400 17px/1.3 var(--text); color: var(--granite); background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; }
+.l-kfield input:focus-visible { outline: 2px solid var(--larch); outline-offset: 1px; border-color: var(--larch); }
+.l-kform .l-btn { margin-top: 14px; }
+.l-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.l-kmsg { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; color: var(--slate); }
+.l-kmsg.good { color: var(--larch); font-weight: 600; }
+.l-kmsg.bad { color: #a3352b; font-weight: 600; }
+.l-kudos-s.small { font-size: 13px; margin-top: 8px; }
+@media (min-width: 640px) { .l-kfields { grid-template-columns: 1fr 1fr; } }
+
+/* Het peloton: kudo's als rolodex. */
+.l-kudos { max-width: 1160px; margin: 0 auto; padding: 64px 20px 0; }
+.l-kudos[hidden] { display: none; }
+.l-kudos .l-h2 { color: var(--granite); font-size: clamp(44px, 11vw, 104px); }
+.l-kudos-s { margin: 14px 0 0; font-size: 15px; color: var(--slate); }
+.l-kudos-s a { color: var(--larch); font-weight: 600; }
+.l-rolo { margin: 26px 0 0; }
+.l-rolo[hidden] { display: none; }
+.l-rolo-stack { position: relative; perspective: 900px; padding-bottom: 12px; }
+/* Twee kaartjes erachter, voor de diepte van een rolodex. */
+.l-rolo-stack::before, .l-rolo-stack::after { content: ""; position: absolute; left: 10px; right: 10px; height: 100%;
+  border-radius: 14px; background: var(--paper); border: 1px solid var(--rule); top: 6px; z-index: 0; }
+.l-rolo-stack::after { left: 20px; right: 20px; top: 12px; z-index: -1; background: #f1f3f2; }
+.l-rolo-card { position: relative; z-index: 1; display: grid; align-content: center; width: 100%; min-height: 168px; padding: 34px 24px 22px;
+  text-align: left; cursor: pointer; color: var(--granite); font: inherit;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 1px 1px #1f2a2c14, 0 14px 30px -18px #1f2a2c66;
+  transform-origin: 50% 0; transition: transform .23s cubic-bezier(.5, 0, .75, 0), opacity .23s; }
+.l-rolo-card.out { transform: rotateX(-88deg); opacity: .4; }
+.l-rolo-card.in { transform: rotateX(70deg); opacity: .4; transition: none; }
+.l-rolo-card:focus-visible { outline: 2px solid var(--larch); outline-offset: 3px; }
+/* De gaatjes bovenin, waarmee het kaartje aan de rolodex hangt. */
+.l-rolo-rings { position: absolute; top: 12px; left: 50%; width: 64px; height: 8px; transform: translateX(-50%);
+  background: radial-gradient(circle 4px at 4px 4px, #c9d0cd 98%, transparent) 0 0 / 56px 8px repeat-x; }
+.l-rolo-n { position: absolute; top: 14px; right: 18px; font: 800 15px/1 var(--disp); color: var(--slate); letter-spacing: .02em; }
+.l-rolo-name { font: 900 clamp(40px, 12vw, 64px)/.92 var(--disp); letter-spacing: -.005em; overflow-wrap: anywhere; }
+.l-rolo-goal { margin-top: 8px; font-size: 16px; color: var(--slate); }
+.l-rolo-count { margin: 10px 0 0; font-size: 13px; color: var(--slate); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .l-rolo-card { transition: none; } }
+@media (min-width: 900px) { .l-kudos { padding: 96px 48px 0; } }
+/* Op brede schermen staat de foto rechts en de kop links, zodat het gezicht vrij blijft. */
+@media (min-width: 900px) {
+  .l-afloop img { top: 0; left: auto; right: 0; width: 64%; height: 100%; object-position: 50% 60%; }
+  .l-afloop::after { background: linear-gradient(90deg, #1f2a2c 36%, #1f2a2c00 66%), linear-gradient(180deg, #1f2a2c00 62%, #1f2a2c); }
+  .l-afloop .l-h2 { max-width: 600px; font-size: clamp(72px, 7vw, 96px); }
+}
